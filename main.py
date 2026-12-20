@@ -44,9 +44,12 @@ def validate(text: str) -> None:
 def main(argv: list[str]) -> int:
     validate(ENTRY)
     if "--verify" in argv:
-        # Byte-exact round-trip check without touching /output.
+        # Byte-exact round-trip checks without touching /output.
         assert ENTRY.encode("utf-8").decode("utf-8") == ENTRY
-        print(f"verify OK: {len(ENTRY)} chars, one sentence")
+        assert "".join(ENTRY_PARTS) == ENTRY
+        assert ENTRY == ENTRY.strip()
+        assert "\n" not in ENTRY
+        print(f"verify OK: {len(ENTRY)} chars, one sentence, single line")
         return 0
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
